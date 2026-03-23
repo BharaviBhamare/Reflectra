@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ripple Challenges - Reflectra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e2ade7 0%, #1a1a3a 30%, #2a1a4a 70%, #f3e5f5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Enhanced Floating particles with stars */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ff9a9e, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(173,216,230,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fad0c4, transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(106,90,205,0.6), transparent),
+        radial-gradient(1px 1px at 60px 120px, #ffffff, transparent),
+        radial-gradient(0.5px 0.5px at 150px 50px, #e3f2fd, transparent);
+      background-repeat: repeat;
+      background-size: 200px 150px;
+      animation: float 25s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-30px) rotate(360deg); }
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      background: rgba(164, 164, 234, 0.9);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6a5acd, #ff9a9e, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 5%;
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 120px;
+    }
+
+    .hero-content {
+      max-width: 550px;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #6a5acd 50%, #ff9a9e 100%);
+      -webkit-background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-shadow: 0 0 30px rgba(106,90,205,0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: #b8b8ff;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Enhanced Challenge Creator */
+    .challenge-creator {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(30px);
+      border-radius: 32px;
+      padding: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+      max-width: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .challenge-creator::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4, #6a5acd, #00d4ff);
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .challenge-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .challenge-type {
+      aspect-ratio: 1;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .challenge-type::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s;
+      opacity: 0;
+    }
+
+    .challenge-type:hover::before {
+      animation: shine 1.5s infinite;
+      opacity: 1;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(-100%) rotate(45deg); }
+    }
+
+    .challenge-type:hover, .challenge-type.selected {
+      transform: translateY(-12px) scale(1.08);
+      border-color: #ff9a9e;
+      background: linear-gradient(135deg, rgba(255,154,158,0.3), rgba(250,208,196,0.2));
+      box-shadow: 0 30px 60px rgba(255,154,158,0.4), 0 0 30px rgba(255,154,158,0.2);
+    }
+
+    .challenge-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    .challenge-type:hover .challenge-icon {
+      transform: scale(1.25) rotate(15deg);
+      filter: drop-shadow(0 6px 12px rgba(255,154,158,0.6));
+    }
+
+    .challenge-label {
+      font-weight: 600;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(177, 90, 206, 0.3);
+    }
+
+    /* Enhanced Ripple Chain Visualization */
+    .ripple-viz {
+      position: absolute;
+      top: 15%;
+      right: 5%;
+      width: 420px;
+      height: 520px;
+    }
+
+    .ripple-chain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      position: relative;
+    }
+
+    .ripple-node {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      margin: 22px 0;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: ripplePulse 2.5s ease-in-out infinite;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .ripple-node:hover {
+      transform: scale(1.25) rotate(5deg);
+      z-index: 20;
+      border-color: rgba(255,255,255,0.8);
+    }
+
+    .ripple-node.you { 
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ff6b9d); 
+      box-shadow: 0 0 40px rgba(255,154,158,0.8), 0 0 80px rgba(255,154,158,0.4); 
+    }
+    .ripple-node.friend { 
+      background: linear-gradient(135deg, #4caf50, #81c784, #66bb6a); 
+      box-shadow: 0 0 40px rgba(76,175,80,0.6), 0 0 80px rgba(76,175,80,0.3); 
+    }
+    .ripple-node.pending { 
+      background: linear-gradient(135deg, #ff9800, #ffb74d, #ff8f00); 
+      box-shadow: 0 0 40px rgba(255,152,0,0.6), 0 0 80px rgba(255,152,0,0.3); 
+      animation: pulseWarning 1.2s infinite; 
+    }
+
+    @keyframes ripplePulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 40px rgba(255,255,255,0.3); }
+      50% { box-shadow: 0 0 50px rgba(255,255,255,1), 0 0 100px rgba(255,255,255,0.5); }
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Enhanced Chain line */
+    .chain-line {
+      width: 5px;
+      height: 65px;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4, #6a5acd);
+      margin: 0 auto;
+      border-radius: 3px;
+      position: relative;
+      animation: chainGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes chainGlow {
+      0% { box-shadow: 0 0 10px rgba(255,154,158,0.5); }
+      100% { box-shadow: 0 0 25px rgba(255,154,158,0.9); }
+    }
+
+    .chain-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      border-radius: 50%;
+      animation: rippleWave 2s linear infinite;
+    }
+
+    @keyframes rippleWave {
+      0% { transform: translateX(-50%) translateY(0) scale(0.5); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(-65px) scale(2.5); opacity: 0; }
+    }
+
+    /* Button */
+    .btn {
+      flex: 1;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary { 
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ff6b9d); 
+      color: white;
+      box-shadow: 0 10px 30px rgba(255,154,158,0.4);
+    }
+
+    .btn-primary:hover { 
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(255,154,158,0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+      }
+      
+      .ripple-viz {
+        position: static;
+        width: 100%;
+        height: 320px;
+        margin: 40px 0;
+      }
+      
+      .challenge-type-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="logo">Reflectra <i class="fas fa-wave-square" style="font-size: 0.8em; opacity: 0.7;"></i></div>
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <button onclick="goBack()" class="btn btn-primary" style="padding: 12px 28px; font-size: 0.95rem; background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); color: #ffffff; border: 2px solid rgba(255,255,255,0.3);">
+        ← Back
+      </button>
+      <div class="notification" id="notificationBell" style="position: relative;">
+        <i class="fas fa-bell" style="font-size: 1.4rem; color: #ff9a9e; cursor: pointer;"></i>
+        <span class="notif-badge" style="position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, #ff4444, #ff6666); color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(255,68,68,0.6);">5</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Cosmic Ripple Challenges</h1>
+        <p class="hero-subtitle">
+          Launch a 24hr positivity chain into the universe. <br>
+          <strong>Your friends respond, they pass it on—watch your impact ripple through the cosmos!</strong>
+        </p>
+        
+        <div class="challenge-creator">
+          <h3 style="color: #ffffff; margin-bottom: 25px; font-size: 1.5rem; font-weight: 700; text-align: center; text-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+            🚀 Launch New Ripple
+          </h3>
+          
+          <div class="challenge-type-grid" id="challengeTypes">
+            <div class="challenge-type" data-type="breath" onclick="selectChallenge('breath')">
+              <div class="challenge-icon">🌬️</div>
+              <div class="challenge-label">Deep Breathing</div>
+            </div>
+            <div class="challenge-type" data-type="walk" onclick="selectChallenge('walk')">
+              <div class="challenge-icon">🚶‍♂️</div>
+              <div class="challenge-label">Nature Walk</div>
+            </div>
+            <div class="challenge-type" data-type="stretch" onclick="selectChallenge('stretch')">
+              <div class="challenge-icon">🧘</div>
+              <div class="challenge-label">Mindful Stretch</div>
+            </div>
+            <div class="challenge-type" data-type="music" onclick="selectChallenge('music')">
+              <div class="challenge-icon">🎵</div>
+              <div class="challenge-label">Music Moment</div>
+            </div>
+            <div class="challenge-type" data-type="space" onclick="selectChallenge('space')" style="border-color: rgba(0,212,255,0.4);">
+              <div class="challenge-icon">🌌</div>
+              <div class="challenge-label">Space Exploration</div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" id="createRippleBtn" style="width: 100%; padding: 20px;

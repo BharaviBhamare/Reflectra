@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood App</title>
+
+<style>
+
+
+/* Bottom feature buttons */
+.features {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.feature-btn {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1c1c4d;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.feature-btn span {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.feature-btn:hover {
+    transform: scale(1.15);
+    background: #f4f9ff;
+}
+
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c3e4f7, #e8d5f7);
+    font-family: Arial, sans-serif;
+    padding-top: 60px;
+}
+
+/* Tagline */
+.tagline {
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 500;
+    color: #1c1c4d;
+    margin-bottom: 40px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.box {
+    width: 320px;
+    height: 80px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-style: italic;
+    color: #021850;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: float 4s ease-in-out infinite;
+}
+
+.box:hover {
+    transform: scale(1.07);
+    background: #f4f9ff;
+}
+
+/* Popup */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Get Started Button */
+.get-started {
+    margin-top: 40px;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #4a90e2, #6a5acd);
+    color: white;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.get-started:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="tagline">
+    A place to meet yourself
+</div>
+
+<div class="container">
+    <div class="box"
+    onclick="showPopup('Track your emotions daily and understand patterns better.')">
+        Track moods and activities
+    </div>
+
+    <div class="box"
+    onclick="showPopup('Gain meaningful insights to improve emotional well-being.')">
+        Get useful insights and advice
+    </div>
+
+    <div class="box"
+    onclick="showPopup('Build healthy habits and increase positivity in life.')">
+        Make you relaxed and happy
+    </div>
+</div>
+
+<button class="get-started" onclick="startApp()">Get Started</button>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+    <p id="message"></p>
+</div>
+
+<div class="features">
+    <button class="feature-btn" onclick="openHabits()">
+        <span>📅</span>
+        Habits
+    </button>
+
+    <button class="feature-btn" onclick="openActivities()">
+        <span>🏃‍♂️</span>
+        Activities
+    </button>
+
+    <button class="feature-btn" onclick="openChatbot()">
+        <span>💬</span>
+        Chatbot
+    </button>
+
+    <button class="feature-btn" onclick="openGame()">
+        <span>🎮</span>
+        Game
+    </button>
+</div>
+
+<script>
+function showPopup(text) {
+    const popup = document.getElementById("popup");
+    const overlay = document.getElementById("overlay");
+
+    document.getElementById("message").innerText = text;
+
+    popup.classList.add("active");
+    overlay.classList.add("active");
+
+    setTimeout(() => {
+        popup.classList.remove("active");
+        overlay.classList.remove("active");
+    }, 3500);
+}
+
+function startApp() {
+    // Redirect to activity page after popup finishes
+    setTimeout(() => {
+        window.location.href = 'activity.html';
+    }, 3600);
+}
+function openHabits() {
+    window.location.href = "habits.html";
+}
+
+function openActivities() {
+    window.location.href = "activities.html";
+}
+
+function openChatbot() {
+    window.location.href = "chatbot.html";
+}
+
+function openGame() {
+    window.location.href = "game.html";
+}
+</script>
+
+</body>
+</html>
+    <div style="position:fixed;right:20px;bottom:20px;z-index:999;">
+    </div>
+</body>
+</html>
